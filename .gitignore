@@ -1,0 +1,7 @@
+.DS_Store
+.chrome-test-*/
+/artifacts/.*
+/.impeccable/
+/docs/
+.env
+.env.*

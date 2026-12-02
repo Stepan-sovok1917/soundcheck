@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Схема сцены и список каналов на одном листе для звукорежиссёра.">
+  <title>Саундчек — схема сцены</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path stroke-width="3" d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></symbol>
+    <symbol id="i-strings" viewBox="0 0 24 24"><path d="m13 11 7-7 2 2-7 7m-2-2c-2-2-5-2-6 1-3 0-5 2-5 5a5 5 0 0 0 5 5c3 0 5-2 5-5 3-1 3-3 2-5m-6 4h.01"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="9" ry="4"/><path d="M3 9v7c0 2 4 4 9 4s9-2 9-4V9M7 13v5m5-4v5m5-6v5M8 3l8 3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 20V4m-5 5 5-5 5 5"/></symbol>
+  </defs></svg>
+  <header class="bar screen"><div class="wrap bar-inner">
+    <div class="brand"><span class="brand-icon"><svg><use href="#i-mark"/></svg></span><span>Саундчек</span></div>
+    <div class="bar-actions"><span id="storage" role="status"><svg><use href="#i-check"/></svg><span></span></span><button class="print" id="print" type="button"><svg><use href="#i-print"/></svg>Печать / сохранить PDF</button></div>
+  </div></header>
+  <main class="wrap screen">
+    <div class="workspace-heading">
+      <div><h1>Схема сцены</h1><p>Расставьте музыкантов и соберите лист для звукорежиссёра.</p></div>
+      <label class="band-label" for="band">Название группы<input id="band" maxlength="42" placeholder="Название группы" value="Трио"></label>
+    </div>
+    <div class="workspace">
+      <section class="panel stage-panel" aria-labelledby="stage-heading">
+        <div class="section-head"><div><h2 id="stage-heading">Сцена</h2><p>Вид со стороны зрителя</p></div><button class="secondary" id="add-player" type="button"><svg><use href="#i-plus"/></svg>Музыкант</button></div>
+        <div class="stage-frame">
+          <div class="back-edge"><span>Задник</span></div>
+          <div id="stage" class="stage" aria-label="Схема сцены, вид из зала"></div>
+          <div class="audience"><svg><use href="#i-arrow"/></svg>Зал / зрители<svg><use href="#i-arrow"/></svg></div>
+        </div>
+        <p class="stage-hint" id="stage-hint">Перетащите музыканта или выберите его и нажмите на нужное место.</p>
+      </section>
+      <div class="side">
+        <section class="panel inspector" aria-labelledby="inspector-heading">
+          <div class="section-head"><h2 id="inspector-heading">Музыкант</h2><button class="quiet danger" id="delete-player" type="button">Удалить</button></div>
+          <p id="no-player" hidden>Добавьте музыканта, чтобы указать его подключения.</p>
+          <div id="person-fields">
+            <div class="fields"><label>Имя<input id="person-name" maxlength="22" placeholder="Имя"></label><label>Инструмент<input id="instrument" maxlength="24" placeholder="Инструмент"></label></div>
+            <div class="signal-head"><h3>Подключения</h3><span id="signal-count"></span></div>
+            <ul id="signals"></ul>
+            <div class="signal-actions"><select id="signal-type" aria-label="Тип подключения"><option value="vocal">Вокальный микрофон</option><option value="di">DI / линию</option><option value="instrument">Микрофон инструмента</option><option value="other">Своё подключение</option></select><button class="secondary" id="add-signal" type="button"><svg><use href="#i-plus"/></svg>Добавить</button></div>
+            <p class="capacity" id="capacity" hidden>Уже 16 каналов — максимум для одного листа A4.</p>
+          </div>
+        </section>
+        <section class="panel channels-panel" aria-labelledby="channel-heading">
+          <div class="section-head"><h2 id="channel-heading">Список каналов</h2><span class="count" id="channel-count"></span></div>
+          <table id="channels"><thead><tr><th scope="col">Канал</th><th scope="col">Источник</th><th scope="col">Вход</th></tr></thead><tbody></tbody></table>
+        </section>
+      </div>
+    </div>
+    <footer><span>Учебный редактор сценических схем</span><span>A4 · один лист</span></footer>
+  </main>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog"><h2 id="delete-title">Удалить музыканта?</h2><p id="delete-detail"></p><div class="dialog-actions"><button class="secondary" value="cancel" autofocus>Отмена</button><button class="secondary danger" id="confirm-delete" value="delete">Удалить</button></div></form>
+  </dialog>
+  <p class="sr-only" role="status" id="notification"></p>
+  <article class="sheet" aria-label="Лист для звукорежиссёра">
+    <header class="sheet-header"><h1 id="sheet-band"></h1><p>Схема сцены и список каналов</p></header>
+    <section aria-labelledby="sheet-stage-title">
+      <div class="sheet-section"><h2 id="sheet-stage-title">Сцена</h2><span>Вид со стороны зрителя</span></div>
+      <div class="sheet-back">Задник</div><div id="sheet-stage"></div><div class="sheet-audience"><svg><use href="#i-arrow"/></svg>Зал / зрители<svg><use href="#i-arrow"/></svg></div>
+    </section>
+    <section class="sheet-channels" aria-labelledby="sheet-channel-title"><div class="sheet-section"><h2 id="sheet-channel-title">Список каналов</h2><span id="sheet-total"></span></div><table id="sheet-table"><thead><tr><th scope="col">Канал</th><th scope="col">Источник</th><th scope="col">Музыкант</th><th scope="col">Вход</th></tr></thead><tbody></tbody></table></section>
+    <div class="sheet-end"><span>Саундчек</span><span>1 / 1</span></div>
+  </article>
+</body>
+</html>
